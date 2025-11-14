@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>사회복지조사론 핵심 정리 & 연습문제 (1~15강)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  >
+  <style>
+    body {
+      font-family: 'Noto Sans KR', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .gradient-bg {
+      background: radial-gradient(circle at top left, #eef2ff, #e0f2fe 35%, #fef2f2 70%);
+    }
+    .scrollbar-thin::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      border-radius: 9999px;
+      background-color: rgba(148, 163, 184, 0.7);
+    }
+    .quiz-option {
+      transition: all 0.2s ease;
+    }
+    .quiz-option.correct {
+      border-color: rgb(34 197 94);
+      background-color: rgb(220 252 231);
+    }
+    .quiz-option.incorrect {
+      border-color: rgb(248 113 113);
+      background-color: rgb(254 226 226);
+    }
+    .quiz-option.disabled {
+      opacity: 0.7;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="gradient-bg min-h-screen text-slate-900">
+  <div class="min-h-screen flex flex-col">
+    <!-- HEADER -->
+    <header class="border-b border-slate-200 bg-white/80 backdrop-blur">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+        <div>
+          <h1 class="text-lg sm:text-2xl font-bold tracking-tight">
+            사회복지조사론 핵심 정리 & 연습문제
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500">
+            1~15강 핵심 개념을
+            <span class="font-semibold text-sky-600">요약 → 문제 → 해설</span>로 한 번에 복습하세요.
+          </p>
+        </div>
+        <div class="flex flex-col items-end gap-1 text-xs sm:text-sm">
+          <span class="inline-flex items-center gap-1 rounded-full bg-sky-50 px-3 py-1 text-sky-700 border border-sky-100">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>학습 모드 · 연습용 사이트</span>
+          </span>
+          <span class="hidden sm:inline text-[11px] text-slate-400">
+            “정책적 상상을 위한 도구가 바로 사회복지조사다.”
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="flex-1 max-w-6xl mx-auto w-full px-4 py-4 sm:py-6">
+      <div class="grid lg:grid-cols-[3fr,2fr] gap-4 sm:gap-6 items-start">
+        <!-- LEFT: QUIZ -->
+        <section
+          class="bg-white/80 border border-slate-200 shadow-sm rounded-2xl p-4 sm:p-6 flex flex-col gap-3 sm:gap-4"
+        >
+          <!-- Top controls -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="text-xs font-medium text-slate-500">
+                강 선택
+              </label>
+              <select
+                id="lectureFilter"
+                class="text-xs sm:text-sm rounded-xl border-slate-200 bg-slate-50 px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-sky-400"
+              >
+                <option value="all">전체 (1~15강)</option>
+              </select>
+
+              <button
+                id="toggleRandomBtn"
+                class="text-xs sm:text-sm inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 hover:bg-slate-50 transition"
+              >
+                <span id="randomIndicator" class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+                <span id="randomText">랜덤 출제 꺼짐</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+              <div class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 text-emerald-700 border border-emerald-100">
+                <span class="font-semibold" id="scoreText">점수 0 / 0</span>
+              </div>
+              <div class="inline-flex items-center gap-1 rounded-full bg-slate-50 px-3 py-1 text-slate-600 border border-slate-100">
+                <span id="progressText">0 / 0문항</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress bar -->
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-2 bg-sky-400 rounded-full transition-all duration-300" style="width:0%"></div>
+          </div>
+
+          <!-- Current lecture pill -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mt-1">
+            <div class="inline-flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+              <span class="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-3 py-1 text-indigo-700 border border-indigo-100">
+                <span id="currentLectureTitle">1강. 사회복지와 조사의 만남</span>
+              </span>
+              <span
+                id="currentKeywords"
+                class="hidden sm:inline text-[11px] text-slate-500"
+              ></span>
+            </div>
+            <button
+              id="showTheorySnackBtn"
+              class="text-[11px] sm:text-xs inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-sky-700 hover:bg-sky-100 transition"
+            >
+              이론 한 줄 요약 보기
+            </button>
+          </div>
+
+          <!-- Theory snack -->
+          <div
+            id="theorySnack"
+            class="hidden text-xs sm:text-sm rounded-xl border border-amber-100 bg-amber-50 px-3 py-2 text-amber-800 mt-1"
+          ></div>
+
+          <!-- QUESTION CARD -->
+          <div
+            class="mt-2 rounded-2xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5 shadow-sm"
+          >
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <p
+                id="questionTitle"
+                class="text-xs sm:text-sm font-semibold text-slate-600 uppercase tracking-wide"
+              >
+                Q1.
+              </p>
+              <span
+                id="questionBadge"
+                class="text-[11px] sm:text-xs inline-flex items-center gap-1 rounded-full bg-sky-50 px-2.5 py-1 text-sky-700 border border-sky-100"
+              >
+                핵심 개념 확인
+              </span>
+            </div>
+
+            <p id="questionText" class="text-sm sm:text-base font-medium leading-relaxed mb-3">
+              문제 영역
+            </p>
+
+            <div id="optionsContainer" class="space-y-2 sm:space-y-3">
+              <!-- options injected here -->
+            </div>
+          </div>
+
+          <!-- FEEDBACK -->
+          <div id="feedbackBox" class="hidden mt-3 sm:mt-4">
+            <div
+              id="feedbackStatus"
+              class="text-xs sm:text-sm font-semibold mb-1"
+            ></div>
+            <div
+              id="feedbackExplanation"
+              class="text-xs sm:text-sm leading-relaxed rounded-xl border px-3 py-2 bg-white"
+            ></div>
+
+            <div class="mt-3 flex items-center justify-between gap-2">
+              <button
+                id="showLectureDetailBtn"
+                class="text-[11px] sm:text-xs inline-flex items-center gap-1 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-indigo-700 hover:bg-indigo-100 transition"
+              >
+                관련 강의 요약 보기
+              </button>
+              <button
+                id="nextQuestionBtn"
+                class="text-xs sm:text-sm inline-flex items-center gap-1 rounded-full bg-sky-600 px-4 py-1.5 font-semibold text-white shadow-sm hover:bg-sky-700 transition"
+              >
+                다음 문제
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT: THEORY SIDEBAR -->
+        <aside
+          class="bg-white/80 border border-slate-200 shadow-sm rounded-2xl p-4 sm:p-5 flex flex-col gap-3 max-h-[650px] overflow-y-auto scrollbar-thin"
+        >
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <h2 class="text-sm sm:text-base font-semibold flex items-center gap-2">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-sky-100 text-sky-700 text-xs">
+                ℹ
+              </span>
+              <span id="sidebarLectureTitle">1강. 사회복지와 조사의 만남</span>
+            </h2>
+            <button
+              id="toggleSidebarBtn"
+              class="text-[11px] sm:text-xs rounded-full border border-slate-200 px-3 py-1 hover:bg-slate-50"
+            >
+              요약만 보기
+            </button>
+          </div>
+
+          <!-- Lecture summary -->
+          <div class="space-y-3 text-xs sm:text-sm" id="sidebarContent">
+            <div>
+              <p class="text-[11px] font-semibold text-slate-500 mb-1">
+                강의 한 줄 정리
+              </p>
+              <p id="sidebarOneLiner" class="text-slate-800 leading-relaxed">
+                선택된 강의의 핵심 메시지가 여기에 표시됩니다.
+              </p>
+            </div>
+
+            <div>
+              <p class="text-[11px] font-semibold text-slate-500 mb-1">
+                핵심 키워드
+              </p>
+              <div id="sidebarKeywords" class="flex flex-wrap gap-1.5">
+                <!-- chips -->
+              </div>
+            </div>
+
+            <div>
+              <p class="text-[11px] font-semibold text-slate-500 mb-1">
+                핵심 내용 요약
+              </p>
+              <ul
+                id="sidebarBullets"
+                class="list-disc list-outside pl-4 space-y-1.5 text-slate-700"
+              >
+                <!-- bullets -->
+              </ul>
+            </div>
+
+            <div>
+              <p class="text-[11px] font-semibold text-slate-500 mb-1">
+                자주 나오는 질문 포인트
+              </p>
+              <ul
+                id="sidebarExamTips"
+                class="list-disc list-outside pl-4 space-y-1.5 text-slate-700"
+              >
+                <!-- bullets -->
+              </ul>
+            </div>
+          </div>
+
+          <hr class="my-3 border-dashed">
+
+          <div class="text-[11px] sm:text-xs text-slate-400 leading-relaxed">
+            <p>TIP) 문제를 풀다가 막히면, 우측 요약에서 <span class="font-semibold text-sky-500">키워드</span> → <span class="font-semibold text-sky-500">한 줄 정리</span> → <span class="font-semibold text-sky-500">질문 포인트</span> 순서로 다시 훑어보세요.</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // -----------------------------
+    // 1. 강의 메타데이터 (1~15강)
+    // -----------------------------
+    const lectures = [
+      {
+        id: 1,
+        title: "1강. 사회복지와 조사의 만남",
+        oneLiner: "사회복지조사는 사회적 위험에 대한 공적 개입을 과학적으로 설계하게 해 주는 실천 지혜의 도구다.",
+        keywords: [
+          "사회적 위험",
+          "베버리지 5대 사회악",
+          "찰스 부스·라운트리",
+          "빈곤선",
+          "원인의 원인"
+        ],
+        bullets: [
+          "사회복지는 사회적 위험에 대응하는 공적인 개입으로 정의된다.",
+          "사회적 위험은 개인의 문제가 아니라 구조적 문제로 보아야 한다.",
+          "찰스 부스·라운트리는 빈곤의 원인이 저임금·실업 등 구조적 요인임을 보였다.",
+          "조사는 빈곤의 원인뿐 아니라 원인의 원인을 드러내는 도구다."
+        ],
+        examTips: [
+          "사회복지 정의 문장을 통째로 기억해 두면 좋다.",
+          "찰스 부스·라운트리 연구의 핵심 메시지는 개인 책임에서 사회 구조 책임으로의 전환이다.",
+          "다수파·소수파 보고서의 차이는 관점의 차이에서 출발한다."
+        ],
+        theorySnacks: [
+          "사회복지는 과학이자 예술이고, 조사는 그 중 과학의 토대다.",
+          "위험을 사회적 위험으로 보는 순간, 대응도 사회적 대응이 된다.",
+          "좋은 조사는 지식을 넘어 실천지혜를 준다."
+        ]
+      },
+      {
+        id: 2,
+        title: "2강. 조사론의 기초: 인식론과 과학적 방법",
+        oneLiner: "지식은 우리가 실제라고 믿는 설명이며, 과학적 방법은 그 믿음이 타당한지 검증하는 절차다.",
+        keywords: [
+          "지식과 인식론",
+          "패러다임",
+          "실증주의·해석주의·비판주의",
+          "논리실증주의",
+          "연역·귀납"
+        ],
+        bullets: [
+          "지식은 리얼리티 자체가 아니라 그렇게 믿는 설명이다.",
+          "실증주의·해석주의·비판주의는 사회를 보는 서로 다른 안경이다.",
+          "논리실증주의는 경험과 논리에 의해 검증 가능한 명제를 중시한다.",
+          "연역은 이론에서 출발해 가설을 세우고 관찰로 검증하는 과정이다.",
+          "귀납은 개별 관찰에서 패턴을 찾아 이론을 만드는 과정이다."
+        ],
+        examTips: [
+          "연역과 귀납의 화살표 방향을 도식으로 떠올리면 암기하기 쉽다.",
+          "비논리적 추론(도박사의 오류 등)은 보기 문제에 자주 등장한다.",
+          "전통·권위·직관·상식·대중매체는 비과학적 지식 획득 방법이다."
+        ],
+        theorySnacks: [
+          "지식은 언제나 잠정적이기 때문에 과학은 겸손한 태도를 요구한다.",
+          "연역과 귀납은 서로를 밀어 올리는 과학의 수레바퀴다."
+        ]
+      },
+      {
+        id: 3,
+        title: "3강. 증거기반 실천(EBP)",
+        oneLiner: "EBP는 최선의 연구 증거, 실천가의 전문성, 클라이언트의 가치가 만나는 지점에서 일어나는 의사결정 과정이다.",
+        keywords: [
+          "EBP",
+          "EBM",
+          "Best Research Evidence",
+          "실천가의 전문성",
+          "클라이언트 가치",
+          "CIAO"
+        ],
+        bullets: [
+          "EBP는 이용 가능한 최선의 연구 증거에 비추어 실천 결정을 내리는 과정이다.",
+          "의학에서 시작된 EBP가 사회복지 분야로 확산되었다.",
+          "EBP의 세 축은 연구 증거, 실천가의 전문성, 클라이언트의 특성과 가치이다.",
+          "CIAO 모델은 좋은 질문을 만들기 위한 틀이다.",
+          "상향식·하향식 전략은 증거를 찾는 서로 다른 방식이다."
+        ],
+        examTips: [
+          "EBP 3요소를 정확한 용어로 외워 두자.",
+          "EBP는 특정 기법이 아니라 의사결정 과정이라는 점이 중요하다.",
+          "매뉴얼화 비판에 대한 반박 포인트(증거 부족 문제)를 기억하자."
+        ],
+        theorySnacks: [
+          "전통과 권위를 맹목적으로 따르지 않는 것이 증거기반 실천의 출발점이다.",
+          "논문 그 자체보다, 그 논문을 읽고 해석하는 실천가의 눈이 더 중요하다."
+        ]
+      },
+      {
+        id: 4,
+        title: "4강. 조사 연구의 윤리성과 정치성",
+        oneLiner: "조사는 인간을 다루는 과학이기 때문에 윤리성과 정치성을 동시에 성찰해야 한다.",
+        keywords: [
+          "연구윤리",
+          "뉘른베르크 강령",
+          "밀그램 실험",
+          "벨몬트 보고서",
+          "익명성·비밀보장",
+          "IRB",
+          "정치성"
+        ],
+        bullets: [
+          "나치 인체실험, 밀그램 실험은 연구윤리 논의를 촉발한 대표 사례다.",
+          "벨몬트 보고서 3원칙은 인간존중, 선행, 정의이다.",
+          "익명성은 연구자도 누가 응답했는지 모르는 상태, 비밀보장은 연구자가 알지만 외부에 알리지 않는 약속이다.",
+          "IRB는 인간 대상 연구를 사전에 심사하는 제도이다.",
+          "연구는 가치중립적이지 않고 언제나 정치성을 가진다."
+        ],
+        examTips: [
+          "익명성과 비밀보장을 보기 속 문장으로 구분할 수 있어야 한다.",
+          "벨몬트 3원칙은 용어와 뜻을 세트로 암기하자.",
+          "윤리성은 방법의 문제, 정치성은 주제와 결과 활용의 문제라는 구분을 기억하자."
+        ],
+        theorySnacks: [
+          "연구 참여자를 숫자가 아니라 이름을 가진 사람으로 보는 것이 윤리의 시작이다.",
+          "사회복지 연구는 결국 자원배분의 문제를 다루기 때문에 정치와 무관할 수 없다."
+        ]
+      },
+      {
+        id: 5,
+        title: "5강. 조사의 전체 과정과 연구 문제 형성",
+        oneLiner: "좋은 조사는 좋은 연구 문제를 던지는 순간 이미 절반이 완성된다.",
+        keywords: [
+          "조사 5단계",
+          "연구 목적",
+          "문헌 고찰",
+          "연구 문제",
+          "가설",
+          "영가설·대립가설"
+        ],
+        bullets: [
+          "조사 기본 흐름은 연구 문제 → 설계 → 자료 수집 → 분석 → 보고서 작성이다.",
+          "연구 목적은 기술·탐색·설명·평가·척도개발 등으로 나뉜다.",
+          "문헌 고찰은 정답을 찾는 과정이 아니라 좋은 질문의 단서를 모으는 과정이다.",
+          "가설은 두 변수 간 관계에 대한 검증 가능한 예측 문장이다.",
+          "영가설을 기각함으로써 대립가설을 채택하는 것이 일반적인 통계 절차다."
+        ],
+        examTips: [
+          "연구 목적 5유형을 정의와 예시로 구분할 수 있어야 한다.",
+          "가치판단형 문장은 좋은 가설이 될 수 없다는 점을 기억하자.",
+          "영가설·대립가설 표기 방식(H0, H1)을 그대로 외워 두면 좋다."
+        ],
+        theorySnacks: [
+          "좋은 연구는 답보다 질문을 오래 남긴다.",
+          "가설은 멋진 주장보다 차분히 검증 가능한 문장이어야 한다."
+        ]
+      },
+      {
+        id: 6,
+        title: "6강. 조사 설계와 인과관계",
+        oneLiner: "조사 설계의 핵심은 종속변수 변화가 정말 독립변수 때문이라고 설득력 있게 주장할 수 있도록 만드는 것이다.",
+        keywords: [
+          "인과관계 요건",
+          "독립변수·종속변수",
+          "내적 타당도",
+          "저해 요인",
+          "전실험·유사실험·순수실험",
+          "무작위 할당"
+        ],
+        bullets: [
+          "인과관계 요건은 공변성, 시간적 선후, 외생변수 통제이다.",
+          "내적 타당도는 종속변수 변화가 독립변수 때문이라는 확신의 정도다.",
+          "역사·성숙·상실·선정편향·검사효과·도구화·회귀가 대표적 저해 요인이다.",
+          "전실험은 통제집단·무작위 할당이 없어 타당도가 낮다.",
+          "순수실험은 무작위 할당과 통제집단을 갖춘 가장 이상적인 설계이다."
+        ],
+        examTips: [
+          "저해 요인 7개를 키워드와 예시 상황으로 연결해 암기하자.",
+          "설계 도표에 R과 O, X 표기가 무엇을 의미하는지 숙지해야 한다.",
+          "단일사례 AB, ABAB 설계도 함께 나오는 경우가 많다."
+        ],
+        theorySnacks: [
+          "좋은 설계는 우연을 최대한 밀어내는 예술이다.",
+          "내적 타당도가 없으면 멋진 그래프도 그냥 그림일 뿐이다."
+        ]
+      },
+      {
+        id: 7,
+        title: "7강. 개념화·조작화와 신뢰도·타당도",
+        oneLiner: "추상적인 개념을 숫자로 바꾸는 과정에서 우리는 일관성인 신뢰도와 정확성인 타당도 사이에서 끊임없이 싸운다.",
+        keywords: [
+          "개념·개념화·조작화",
+          "측정 오류",
+          "체계적 오류·무작위 오류",
+          "신뢰도",
+          "타당도"
+        ],
+        bullets: [
+          "개념화는 의미를 명확히 하는 과정, 조작화는 관찰 가능한 지표로 바꾸는 과정이다.",
+          "체계적 오류는 한 방향으로 치우쳐 타당도를 해친다.",
+          "무작위 오류는 예측 불가능한 흔들림으로 신뢰도를 떨어뜨린다.",
+          "신뢰도는 반복 측정 시 결과의 일관성, 타당도는 개념을 제대로 재고 있는지의 정도다.",
+          "신뢰도는 타당도의 필요조건이지만 충분조건은 아니다."
+        ],
+        examTips: [
+          "과녁 그림으로 신뢰도·타당도 개념을 떠올리면 기억이 쉽다.",
+          "체계적 오류 ↔ 타당도, 무작위 오류 ↔ 신뢰도라는 연결고리를 기억하자.",
+          "크론바흐 알파 0.7 기준은 숫자 그대로 외워두면 좋다."
+        ],
+        theorySnacks: [
+          "항상 같은 틀린 답을 내는 시험지는 신뢰도는 높지만 타당도는 0이다.",
+          "측정은 현실과 숫자 사이에 긋는 조심스러운 번역선이다."
+        ]
+      },
+      {
+        id: 8,
+        title: "8강. 척도 개발과 측정 수준",
+        oneLiner: "척도는 조금 더를 구분하는 서열 수준에서 얼마나 더를 재는 등간·비율 수준으로 나아가는 정교한 자 모눈이다.",
+        keywords: [
+          "척도·지수",
+          "단일 차원성",
+          "명목·서열·등간·비율",
+          "절대 0점",
+          "리커트 척도",
+          "예비조사"
+        ],
+        bullets: [
+          "지수는 객관적 지표를 합산한 점수, 척도는 태도·의식 같은 추상개념을 재는 도구다.",
+          "명목·서열·등간·비율 수준에 따라 사용할 수 있는 통계기법이 달라진다.",
+          "명목 수준은 분류, 서열 수준은 순위, 등간 수준은 간격, 비율 수준은 절대 0점을 가진다.",
+          "리커트 척도는 동의 정도를 서열화하여 측정하는 대표적인 태도 척도다.",
+          "예비조사는 문항의 이해도, 민감도, 분포 등을 점검하기 위한 필수 과정이다."
+        ],
+        examTips: [
+          "0도와 0킬로그램의 차이(등간 vs 비율)를 예로 떠올려 보자.",
+          "명목 척도의 상호배타성과 포괄성 조건을 사례에서 찾는 문제가 자주 나온다.",
+          "리커트 척도 문항 예시를 눈에 익혀 두자."
+        ],
+        theorySnacks: [
+          "척도를 잘 만드는 일은 개념의 경계를 또렷하게 그려 주는 일이다.",
+          "숫자를 붙이는 순간 감정도 연구의 대상이 된다."
+        ]
+      },
+      {
+        id: 9,
+        title: "9강. 표본 추출",
+        oneLiner: "좋은 표본은 적은 수로도 모집단 전체를 그려 볼 수 있게 해주는 축소 지도다.",
+        keywords: [
+          "모집단·표본",
+          "표집틀",
+          "표집오차·비표집오차",
+          "확률·비확률 표본",
+          "단순무작위·층화·집락",
+          "편의·유의·눈덩이"
+        ],
+        bullets: [
+          "표본조사는 모집단 전체를 다 조사하지 않고도 특성을 추정하기 위해 사용된다.",
+          "표집틀이 왜곡되면 표본도 왜곡된다.",
+          "표집오차는 표본 크기가 커질수록 줄어들지만, 비표집오차는 그렇지 않다.",
+          "확률표본은 모든 사례의 선택 확률이 알려져 있는 표본이다.",
+          "층화 표본은 층 내부 동질·층 간 이질, 집락 표본은 집락 간 동질·집락 내부 이질이 핵심이다."
+        ],
+        examTips: [
+          "각 표집방법과 함께 자주 등장하는 키워드(학교, 반, 지역 등)를 함께 암기하자.",
+          "눈덩이 표집은 접근이 어려운 집단(노숙인 등)에 쓰인다는 점이 중요하다.",
+          "비확률표본도 연구 목적에 따라 충분히 의미 있을 수 있다는 점을 이해하자."
+        ],
+        theorySnacks: [
+          "어떤 표본을 뽑느냐가 우리에게 어떤 사회를 보게 만들지 결정한다.",
+          "한 사람 한 사람의 목소리를 대표 몇 명의 데이터로 듣는 것이 표본조사다."
+        ]
+      },
+      {
+        id: 10,
+        title: "10강. 자료 수집",
+        oneLiner: "설문·면접·관찰·2차 자료는 서로 다른 창문일 뿐, 모두 같은 현실을 향해 열려 있다.",
+        keywords: [
+          "설문조사",
+          "면접조사",
+          "관찰조사",
+          "1차·2차 자료",
+          "호손 효과",
+          "조사 모드"
+        ],
+        bullets: [
+          "설문조사는 사회복지조사에서 가장 널리 쓰이는 자료 수집 방법이다.",
+          "우편·전화·대면·전자 설문은 응답률·비용·익명성 측면에서 장단점이 다르다.",
+          "면접조사는 비언어적 표현까지 포착할 수 있는 심층적 방법이다.",
+          "관찰조사는 참여 여부, 구조화 정도에 따라 유형이 나뉜다.",
+          "호손 효과는 조사받고 있음을 의식하는 것만으로 행동이 달라지는 현상이다."
+        ],
+        examTips: [
+          "각 설문 방식의 대표 장단점을 한 줄씩 정리해 두면 문제 풀 때 빠르다.",
+          "호손 효과 정의는 그대로 외워 두는 것이 좋다.",
+          "1차 자료·2차 자료의 장·단점을 비교하는 문제를 대비하자."
+        ],
+        theorySnacks: [
+          "사람들은 누군가 자신을 보고 있다는 사실만으로도 다르게 행동한다.",
+          "자료 수집 방법을 바꾸면 똑같은 현실도 다른 이야기로 들린다."
+        ]
+      },
+      {
+        id: 11,
+        title: "11강. 자료 분석",
+        oneLiner: "SPSS 같은 도구는 계산을 대신해 줄 뿐, 어떤 질문을 던지고 어떻게 해석할지는 결국 연구자의 몫이다.",
+        keywords: [
+          "코딩",
+          "데이터 클리닝",
+          "기술통계",
+          "차이분석·관계분석",
+          "T검정·ANOVA·회귀",
+          "p값"
+        ],
+        bullets: [
+          "자료 분석은 수집된 데이터를 정보로 바꾸는 과정이다.",
+          "코딩은 응답을 숫자로 바꾸는 작업, 데이터 클리닝은 오류를 수정하는 작업이다.",
+          "기술통계는 자료의 전반적 분포를 요약한다.",
+          "T검정은 두 집단 간 평균 차이, ANOVA는 세 집단 이상 평균 차이를 본다.",
+          "p값은 우연히 이런 결과가 나올 확률이며, 보통 0.05 미만이면 유의하다고 본다."
+        ],
+        examTips: [
+          "독립표본 T검정과 대응표본 T검정의 차이를 표로 정리해 보자.",
+          "Statistic(표본)과 Parameter(모집단) 개념을 구분해야 한다.",
+          "p값 해석은 선택지에서 자주 꼬아서 출제된다."
+        ],
+        theorySnacks: [
+          "통계는 결론을 대신 내려 주지 않고, 결론의 설득력을 도와준다.",
+          "유의확률은 우연히 이렇게 나올 확률일 뿐, 인과를 증명하는 숫자는 아니다."
+        ]
+      },
+      {
+        id: 12,
+        title: "12강. 욕구조사",
+        oneLiner: "욕구조사는 사람들이 진짜로 무엇을 필요로 하는지를 과학적으로 묻는, 서비스 기획의 출발점이다.",
+        keywords: [
+          "욕구조사",
+          "브래드쇼 4욕구",
+          "규범적·인식된·표출된·비교",
+          "욕구 추산·우선순위",
+          "생태학적 오류",
+          "델파이·FGI·NGT"
+        ],
+        bullets: [
+          "욕구조사는 한정된 자원을 어디에 먼저 쓸지 결정하는 데 도움을 준다.",
+          "브래드쇼의 규범적 욕구는 전문가 기준, 인식된 욕구는 스스로 느끼는 욕구이다.",
+          "표출된 욕구는 실제 행동(서비스 이용, 대기자 명단 등)으로 드러난 욕구이다.",
+          "비교 욕구는 다른 지역·집단과의 비교를 통해 드러나는 욕구이다.",
+          "생태학적 오류는 집단 자료를 개인에게 그대로 적용하는 오류이다."
+        ],
+        examTips: [
+          "브래드쇼 4욕구는 예시와 함께 쌍으로 암기하자.",
+          "NGT는 아이디어 제시 후 투표로 우선순위를 정한다는 점이 포인트다.",
+          "욕구조사는 여러 방법을 동시에 쓰는 다중 접근이 이상적이다."
+        ],
+        theorySnacks: [
+          "욕구조사는 숫자를 만드는 기술이 아니라 주민과 관계 맺는 과정이다.",
+          "어디에 돈을 먼저 쓸 것인가는 정치적 결정이며, 욕구조사는 그 논의를 돕는 도구다."
+        ]
+      },
+      {
+        id: 13,
+        title: "13강. 질적 연구의 기초",
+        oneLiner: "질적 연구는 내부자의 목소리와 경험의 의미를 총체적인 맥락 속에서 이해하려는 탐색적·귀납적 접근이다.",
+        keywords: [
+          "질적 연구",
+          "양적 연구와 비교",
+          "연구자=연구 도구",
+          "귀납적·탐색적",
+          "일반화의 한계",
+          "사례연구·근거이론·현상학·내러티브·문화기술지"
+        ],
+        bullets: [
+          "질적 연구는 사회적 행위자의 관점에서 현상을 깊이 이해하려는 연구 방법이다.",
+          "양적 연구가 가설 검증과 변수 간 관계에 초점을 둔다면 질적 연구는 경험의 의미와 과정에 초점을 둔다.",
+          "연구자 자신이 주요 자료 수집 도구가 되며, 면접·관찰·문서 등을 활용한다.",
+          "질적 연구는 귀납적·탐색적·기술적 성격을 가지며, 소규모 사례를 깊게 분석한다.",
+          "사례연구, 근거이론, 현상학, 내러티브 연구, 문화기술지는 대표적인 질적 연구 유형이다."
+        ],
+        examTips: [
+          "질적·양적 연구의 대비표(목적, 자료, 표집, 분석 방식)를 머릿속에 그려 보자.",
+          "질적 연구의 일반화 한계와 대신 강조되는 깊이, 맥락성을 기억하자.",
+          "현상학에서 판단중지(괄호치기)의 의미를 정리해 두면 좋다."
+        ],
+        theorySnacks: [
+          "질적 연구는 숫자가 아닌 이야기로 세상을 읽는 방식이다.",
+          "연구자의 눈과 귀, 마음이 곧 연구 도구가 된다."
+        ]
+      },
+      {
+        id: 14,
+        title: "14강. 질적 연구 방법의 실제와 엄격성",
+        oneLiner: "질적 연구는 융통성 있는 과정 속에서도 다원화·성찰·윤리적 고려를 통해 신뢰성을 확보해야 한다.",
+        keywords: [
+          "질적 연구 과정",
+          "비확률적 표집",
+          "원자료 제시",
+          "엄격성·신뢰성",
+          "다원화(triangulation)",
+          "연구 참여자 재확인",
+          "자기 성찰",
+          "윤리적 고려"
+        ],
+        bullets: [
+          "질적 연구는 연구 문제 형성, 설계, 표집, 자료 수집, 분석이 융통성 있게 오가며 진행된다.",
+          "유의표집·눈덩이 표집 등 비확률적 표집이 주로 사용된다.",
+          "참여자의 발화를 따옴표로 직접 인용하고, 그에 대한 연구자의 해석을 함께 제시한다.",
+          "다원화, 감사 흔적, 참여자 재확인, 장기적 관여, 연구자 성찰 일지 등으로 엄격성을 확보한다.",
+          "민감한 개인사를 다루기 때문에 충분한 설명, 자발적 참여, 비밀보장, 적절한 보상 등 윤리가 매우 중요하다."
+        ],
+        examTips: [
+          "다원화의 네 가지 축(자료·이론·연구자·방법)을 구분해 두자.",
+          "Member checking(참여자 재확인)의 장점·논쟁점을 함께 기억하자.",
+          "엄격성을 높이는 다양한 장치들을 예시와 함께 기억하면 좋다."
+        ],
+        theorySnacks: [
+          "질적 연구의 엄격성은 통계적 신뢰도가 아니라 연구 과정을 투명하게 드러내는 데서 나온다.",
+          "연구 참여자의 한 문장이라도 원하면 과감히 삭제하는 태도가 윤리의 핵심이다."
+        ]
+      },
+      {
+        id: 15,
+        title: "15강. 조사계획서와 조사보고서",
+        oneLiner: "조사계획서는 연구를 시작하기 위한 설득의 문서, 조사보고서는 그 모든 노력이 집약된 열매다.",
+        keywords: [
+          "조사계획서",
+          "연구 타당성·중요성",
+          "여행 계획·상품 판매 비유",
+          "조사보고서",
+          "포괄성·정확성·명확성·효율성",
+          "참고문헌·부록"
+        ],
+        bullets: [
+          "조사계획서는 연구를 하기 전에 타당성과 실행 계획을 설득하기 위한 문서다.",
+          "여행 계획서, 상품 판매에 비유되며, 연구 문제·방법·일정·예산·기대효과 등을 담는다.",
+          "조사보고서는 연구를 마친 후 전 과정을 정리한 최종 산출물이다.",
+          "좋은 보고서의 원칙은 포괄성, 정확성, 명확성, 효율성이다.",
+          "참고문헌·부록까지 형식적으로도 깔끔해야 연구 전체의 신뢰도가 올라간다."
+        ],
+        examTips: [
+          "계획서와 보고서의 공통 요소와 차이점을 표로 정리해 보자.",
+          "정확성 원칙에서 통계 수치 한 자리 오차가 전체 신뢰를 떨어뜨린다는 예시를 기억하자.",
+          "마무리 작성 시 요약·결론·제언의 구조를 점검해 보자."
+        ],
+        theorySnacks: [
+          "대추가 저절로 붉어지지 않듯, 좋은 보고서도 저절로 쓰이지 않는다.",
+          "계획서는 설득의 문서, 보고서는 책임의 문서다."
+        ]
+      }
+    ];
+
+    // -----------------------------
+    // 2. 연습문제 (1~15강, 각 5문항 = 75문항)
+    // answer: 0부터 시작하는 인덱스
+    // -----------------------------
+    const questions = [
+      // 1강 (1~5)
+      {
+        id: 1,
+        lectureId: 1,
+        type: "basic",
+        question: "다음 중 사회복지를 가장 적절하게 정의한 것은?",
+        options: [
+          "개인의 선행과 자선 활동을 의미한다.",
+          "사회적 위험에 대응하는 공적인 개입을 의미한다.",
+          "가족이 책임지는 비공식 돌봄 체계를 의미한다.",
+          "빈곤층에게만 한정되는 지원 제도를 의미한다."
+        ],
+        answer: 1,
+        explanation: "강의에서 사회복지는 ‘사회적 위험에 대응하는 공적인 개입’으로 정의되었다."
+      },
+      {
+        id: 2,
+        lectureId: 1,
+        type: "concept",
+        question: "찰스 부스와 시봄 라운트리의 연구가 보여 준 핵심 메시지는?",
+        options: [
+          "빈곤은 주로 개인의 나태함 때문에 발생한다.",
+          "빈곤의 원인은 구조적 요인(저임금·실업 등)에 있다는 점이다.",
+          "빈곤층 비율이 전체 인구의 1% 미만이라는 점이다.",
+          "현물 급여가 현금 급여보다 효과적이라는 점이다."
+        ],
+        answer: 1,
+        explanation: "두 사람은 가난의 주된 원인이 개인이 아니라 노동시장 구조 등에 있음을 보여 주었다."
+      },
+      {
+        id: 3,
+        lectureId: 1,
+        type: "concept",
+        question: "‘원인의 원인’을 밝힌다는 말에 가장 가까운 설명은?",
+        options: [
+          "개인의 성격 특성을 조사하는 것",
+          "기존 정책의 전달체계를 점검하는 것",
+          "빈곤의 직접 원인 뒤에 있는 사회 구조를 탐색하는 것",
+          "복지 예산의 규모만 비교하는 것"
+        ],
+        answer: 2,
+        explanation: "표면적 원인 뒤에 있는 구조적·제도적 요인을 보는 것이 ‘원인의 원인’이다."
+      },
+      {
+        id: 4,
+        lectureId: 1,
+        type: "basic",
+        question: "다음 중 ‘사회적 위험’의 예로 보기 어려운 것은?",
+        options: [
+          "기후위기로 인한 재난 피해",
+          "대규모 실업 사태",
+          "개인의 단순 취미 선택",
+          "전염병 확산"
+        ],
+        answer: 2,
+        explanation: "사회적 위험은 집단·사회 차원의 피해를 동반하는 위험으로, 개인의 취미 선택은 이에 해당하지 않는다."
+      },
+      {
+        id: 5,
+        lectureId: 1,
+        type: "concept",
+        question: "다수파 보고서와 소수파 보고서가 서로 다른 결론을 내는 가장 큰 이유는?",
+        options: [
+          "계산 실수가 달라서",
+          "자료 수집 시기의 차이 때문에",
+          "관점과 가치 선택이 다르기 때문에",
+          "표본 크기가 서로 달랐기 때문에"
+        ],
+        answer: 2,
+        explanation: "동일한 자료라도 어떤 관점과 가치를 적용하느냐에 따라 다른 보고서가 나온다."
+      },
+
+      // 2강 (6~10)
+      {
+        id: 6,
+        lectureId: 2,
+        type: "basic",
+        question: "강의에서 말하는 ‘지식(Knowledge)’의 의미로 가장 적절한 것은?",
+        options: [
+          "절대 변하지 않는 진리 그 자체",
+          "리얼리티와 무관한 개인 취향",
+          "어떤 설명을 사실이라고 믿는 상태",
+          "종교인이 믿는 교리만을 의미"
+        ],
+        answer: 2,
+        explanation: "지식은 실제 자체가 아니라 ‘이것이 실제라고 믿는 설명’을 뜻한다."
+      },
+      {
+        id: 7,
+        lectureId: 2,
+        type: "concept",
+        question: "연역적 방법(Deductive method)의 흐름을 올바르게 나타낸 것은?",
+        options: [
+          "관찰 → 패턴 → 가설 → 이론",
+          "이론 → 가설 → 관찰 → 검증",
+          "가설 → 이론 → 관찰 → 검증",
+          "관찰 → 이론 → 가설 → 검증"
+        ],
+        answer: 1,
+        explanation: "연역은 이론에서 출발해 가설을 만들고, 관찰과 검증으로 확인해 나가는 흐름이다."
+      },
+      {
+        id: 8,
+        lectureId: 2,
+        type: "concept",
+        question: "다음 중 ‘패러다임(Paradigm)’을 가장 잘 설명한 것은?",
+        options: [
+          "통계 분석 프로그램의 이름",
+          "현상을 바라보는 기본적인 인식의 틀",
+          "연구에 필요한 예산 규모",
+          "연구자의 학위 수준"
+        ],
+        answer: 1,
+        explanation: "패러다임은 사회현상을 이해하고 설명할 때 사용하는 인식의 틀이다."
+      },
+      {
+        id: 9,
+        lectureId: 2,
+        type: "basic",
+        question: "다음 중 비과학적 지식 획득 방법에 해당하지 않는 것은?",
+        options: [
+          "전통에 무비판적으로 따르기",
+          "권위 있는 사람의 말을 그대로 수용하기",
+          "체계적인 관찰과 검증을 거치기",
+          "대중매체의 내용을 그대로 믿기"
+        ],
+        answer: 2,
+        explanation: "체계적 관찰과 검증은 과학적 방법의 특징이다."
+      },
+      {
+        id: 10,
+        lectureId: 2,
+        type: "concept",
+        question: "논리실증주의가 지식을 바라보는 관점으로 옳은 것은?",
+        options: [
+          "완전히 확실한 절대 진리로 본다.",
+          "경험과 논리로 검증 가능한, 잠정적인 확률적 지식으로 본다.",
+          "개인의 직관을 가장 중요한 근거로 본다.",
+          "전통과 권위를 최우선으로 하는 지식으로 본다."
+        ],
+        answer: 1,
+        explanation: "논리실증주의는 경험과 논리 검증을 통과한 명제를 잠정적으로 타당하다고 본다."
+      },
+
+      // 3강 (11~15)
+      {
+        id: 11,
+        lectureId: 3,
+        type: "basic",
+        question: "증거기반 실천(EBP)에 대한 설명으로 가장 적절한 것은?",
+        options: [
+          "선배 사회복지사의 경험만을 따르는 실천이다.",
+          "정부 지침과 매뉴얼을 그대로 따르는 행정 실천이다.",
+          "이용 가능한 최선의 연구 증거에 비추어 실천 결정을 내리는 과정이다.",
+          "클라이언트의 주관적 느낌만을 최우선으로 고려하는 실천이다."
+        ],
+        answer: 2,
+        explanation: "EBP는 연구 증거를 중심으로 하되, 실천가의 전문성과 클라이언트 특성을 함께 고려한다."
+      },
+      {
+        id: 12,
+        lectureId: 3,
+        type: "concept",
+        question: "다음 중 EBP의 세 가지 핵심 요소에 포함되지 않는 것은?",
+        options: [
+          "최선의 연구 증거",
+          "실천가의 전문성",
+          "클라이언트의 가치와 상황",
+          "정치인의 선거 공약"
+        ],
+        answer: 3,
+        explanation: "EBP의 세 축은 연구 증거, 실천가의 전문성, 클라이언트의 가치·상황이다."
+      },
+      {
+        id: 13,
+        lectureId: 3,
+        type: "concept",
+        question: "다음 중 EBP와 가장 거리가 먼 태도는?",
+        options: [
+          "근거가 부족한 전통적 기법을 비판적으로 검토한다.",
+          "최근 연구 결과를 찾아보려 노력한다.",
+          "클라이언트 상황에 맞게 근거를 해석한다.",
+          "아무 근거 없이 예전에 하던 방식만 그대로 유지한다."
+        ],
+        answer: 3,
+        explanation: "증거 없이 과거 관행만 고집하는 태도는 EBP와 반대 방향이다."
+      },
+      {
+        id: 14,
+        lectureId: 3,
+        type: "basic",
+        question: "다음 중 CIAO 모델에 포함되지 않는 요소는?",
+        options: [
+          "Client(클라이언트)",
+          "Intervention(중재)",
+          "Alternative(대안)",
+          "Organization budget(조직 예산)"
+        ],
+        answer: 3,
+        explanation: "CIAO는 Client, Intervention, Alternative, Outcome의 약자이다."
+      },
+      {
+        id: 15,
+        lectureId: 3,
+        type: "concept",
+        question: "“EBP는 실천가의 전문성을 약화시킨다”는 비판에 대한 가장 적절한 반론은?",
+        options: [
+          "실천가의 전문성은 중요하지 않다.",
+          "EBP는 실천가의 전문성을 더욱 체계적으로 활용하는 틀이다.",
+          "연구 증거만 있으면 전문성이 사라져도 된다.",
+          "EBP는 연구자만을 위한 것이지 실천가와 무관하다."
+        ],
+        answer: 1,
+        explanation: "EBP는 연구 증거와 전문성을 결합해 더 나은 결정을 돕는 틀이다."
+      },
+
+      // 4강 (16~20)
+      {
+        id: 16,
+        lectureId: 4,
+        type: "basic",
+        question: "벨몬트 보고서의 연구윤리 3원칙에 해당하지 않는 것은?",
+        options: [
+          "인간 존중",
+          "선행",
+          "정의",
+          "효율성"
+        ],
+        answer: 3,
+        explanation: "벨몬트 보고서 3원칙은 인간 존중, 선행, 정의이다."
+      },
+      {
+        id: 17,
+        lectureId: 4,
+        type: "concept",
+        question: "다음 중 ‘익명성(Anonymity)’에 대한 설명으로 옳은 것은?",
+        options: [
+          "연구자는 누가 응답했는지 알지만 외부에 공개하지 않는다.",
+          "연구자도 응답자가 누구인지 모르는 상태에서 자료를 수집한다.",
+          "연구 참여자에게 가명을 부여하는 것을 의미한다.",
+          "연구 참여자가 연구를 중단할 권리를 보장하는 것이다."
+        ],
+        answer: 1,
+        explanation: "연구자도 응답자를 모르는 상태가 익명성이다. 연구자가 알지만 외부에 알리지 않는 것은 비밀보장이다."
+      },
+      {
+        id: 18,
+        lectureId: 4,
+        type: "concept",
+        question: "다음 중 연구윤리 위반의 위험이 가장 큰 상황은?",
+        options: [
+          "충분한 설명 후 자발적 동의를 받은 경우",
+          "연구 참여를 거부해도 불이익이 없음을 알려 준 경우",
+          "상급자의 지시로 사실상 강제 참여 분위기를 조성한 경우",
+          "민감한 질문에 답하지 않아도 된다고 안내한 경우"
+        ],
+        answer: 2,
+        explanation: "권력관계를 이용해 사실상 강제 참여를 유도하는 것은 자발성 원칙을 위반한다."
+      },
+      {
+        id: 19,
+        lectureId: 4,
+        type: "basic",
+        question: "연구의 ‘정치성’을 잘 설명한 것은?",
+        options: [
+          "연구비를 많이 받는 것이 중요하다는 의미",
+          "연구방법은 항상 정당하다는 의미",
+          "연구가 특정 집단의 이해관계에 더 유리하거나 불리할 수 있다는 의미",
+          "연구는 늘 가치중립적이라는 의미"
+        ],
+        answer: 2,
+        explanation: "주제 선정, 해석, 활용 과정에서 특정 집단의 이해관계와 얽힐 수 있다는 뜻이다."
+      },
+      {
+        id: 20,
+        lectureId: 4,
+        type: "concept",
+        question: "다음 중 IRB(기관생명윤리위원회)의 주요 기능은?",
+        options: [
+          "연구비 지원 여부를 결정한다.",
+          "연구의 이론적 타당성을 평가한다.",
+          "인간 대상 연구의 윤리성을 사전에 심사한다.",
+          "연구 결과를 대신 작성해 준다."
+        ],
+        answer: 2,
+        explanation: "IRB는 인간 대상 연구가 윤리 기준을 충족하는지 사전에 심사·승인한다."
+      },
+
+      // 5강 (21~25)
+      {
+        id: 21,
+        lectureId: 5,
+        type: "basic",
+        question: "사회복지조사의 전형적인 5단계를 올바르게 나열한 것은?",
+        options: [
+          "조사 설계 → 연구 문제 → 자료 수집 → 자료 분석 → 보고서 작성",
+          "연구 문제 → 조사 설계 → 자료 수집 → 자료 분석 → 보고서 작성",
+          "자료 수집 → 연구 문제 → 조사 설계 → 자료 분석 → 보고서 작성",
+          "연구 문제 → 자료 분석 → 자료 수집 → 조사 설계 → 보고서 작성"
+        ],
+        answer: 1,
+        explanation: "기본 흐름은 연구 문제 → 설계 → 자료 수집 → 분석 → 보고서 작성이다."
+      },
+      {
+        id: 22,
+        lectureId: 5,
+        type: "concept",
+        question: "다음 중 연구 목적 유형과 예의 연결이 잘못된 것은?",
+        options: [
+          "기술 연구 – 노인의 생활실태를 파악한다.",
+          "설명 연구 – 아동학대와 스트레스의 인과관계를 밝힌다.",
+          "탐색 연구 – 새로 등장한 현상에 대해 전반적으로 살펴본다.",
+          "평가 연구 – 특정 이론의 장단점을 정리한다(이론 간 비교만 수행)."
+        ],
+        answer: 3,
+        explanation: "평가 연구는 프로그램·정책·서비스의 효과를 평가하는 연구이다."
+      },
+      {
+        id: 23,
+        lectureId: 5,
+        type: "basic",
+        question: "가설(Hypothesis)에 대한 설명으로 가장 적절한 것은?",
+        options: [
+          "연구자가 옳다고 믿는 이념적 주장이다.",
+          "두 변수 간 관계에 대한 검증 가능한 예측 문장이다.",
+          "연구의 최종 결론을 미리 정해 둔 문장이다.",
+          "도덕적으로 옳은가를 묻는 가치판단형 질문이다."
+        ],
+        answer: 1,
+        explanation: "가설은 두 변수 간 관계에 대한 검증 가능한 예측 문장이다."
+      },
+      {
+        id: 24,
+        lectureId: 5,
+        type: "concept",
+        question: "다음 중 ‘좋은 연구 문제’의 조건으로 보기 어려운 것은?",
+        options: [
+          "구체적이고 명확하다.",
+          "현실적이며 조사 가능하다.",
+          "가치판단 표현을 많이 포함한다.",
+          "실천과 이론 발전에 기여할 가능성이 있다."
+        ],
+        answer: 2,
+        explanation: "가치판단 표현이 많으면 좋은 연구 문제가 되기 어렵다."
+      },
+      {
+        id: 25,
+        lectureId: 5,
+        type: "basic",
+        question: "영가설(H0)에 대한 설명으로 옳은 것은?",
+        options: [
+          "두 변수 간 관계가 존재한다는 가설이다.",
+          "변수 간 차이나 관계가 없다는 가설이다.",
+          "연구자가 반드시 옳다고 믿는 가설이다.",
+          "질적 연구에서만 사용하는 개념이다."
+        ],
+        answer: 1,
+        explanation: "영가설은 차이나 관계가 없다는 가설이며, 이를 기각함으로써 대립가설을 지지한다."
+      },
+
+      // 6강 (26~30)
+      {
+        id: 26,
+        lectureId: 6,
+        type: "basic",
+        question: "다음 중 인과관계 성립 요건에 해당하지 않는 것은?",
+        options: [
+          "공변성",
+          "시간적 선후",
+          "외생변수 통제",
+          "표본의 크기 확대"
+        ],
+        answer: 3,
+        explanation: "표본 크기가 크다고 해서 인과관계가 자동으로 성립하는 것은 아니다."
+      },
+      {
+        id: 27,
+        lectureId: 6,
+        type: "concept",
+        question: "“프로그램 진행 중 일부 참여자가 이사를 가면서 연구에서 빠져나갔다.”에 해당하는 내적 타당도 저해 요인은?",
+        options: [
+          "성숙",
+          "검사 효과",
+          "상실(탈락)",
+          "도구화"
+        ],
+        answer: 2,
+        explanation: "대상자가 중도에 빠져나가는 것은 상실(탈락) 요인이다."
+      },
+      {
+        id: 28,
+        lectureId: 6,
+        type: "concept",
+        question: "다음 중 ‘순수실험 설계’의 특징으로 옳은 것은?",
+        options: [
+          "통제집단이 없다.",
+          "무작위 할당이 없다.",
+          "통제집단과 무작위 할당을 모두 갖춘다.",
+          "사전검사를 전혀 하지 않는다."
+        ],
+        answer: 2,
+        explanation: "순수실험은 통제집단과 무작위 할당을 갖춘 설계이다."
+      },
+      {
+        id: 29,
+        lectureId: 6,
+        type: "basic",
+        question: "단일사례 ABAB 설계를 가장 잘 설명한 것은?",
+        options: [
+          "A집단과 B집단을 비교하는 집단 설계이다.",
+          "기초선-중재-기초선-중재 순서로 반복 관찰하는 설계이다.",
+          "사전검사만 실시하는 전실험 설계이다.",
+          "단 한 번만 측정하는 단면 조사이다."
+        ],
+        answer: 1,
+        explanation: "한 사례를 대상으로 A(기초선)와 B(중재)를 번갈아 적용하며 변화를 본다."
+      },
+      {
+        id: 30,
+        lectureId: 6,
+        type: "concept",
+        question: "내적 타당도(internal validity)를 가장 잘 설명한 것은?",
+        options: [
+          "연구 결과를 다른 집단에 일반화할 수 있는 정도",
+          "연구가 실제 현장을 잘 반영하는 정도",
+          "종속변수 변화가 독립변수 때문이라고 말할 수 있는 정도",
+          "통계 분석 프로그램을 정확히 사용하는 정도"
+        ],
+        answer: 2,
+        explanation: "내적 타당도는 종속변수 변화가 정말 독립변수 때문인지에 대한 확신의 정도이다."
+      },
+
+      // 7강 (31~35)
+      {
+        id: 31,
+        lectureId: 7,
+        type: "basic",
+        question: "개념화(conceptualization)에 대한 설명으로 옳은 것은?",
+        options: [
+          "관찰 가능한 지표로 바꾸는 과정이다.",
+          "개념의 의미를 명확히 정의하는 과정이다.",
+          "통계 프로그램으로 값을 계산하는 과정이다.",
+          "표본을 추출하는 과정이다."
+        ],
+        answer: 1,
+        explanation: "개념화는 ‘무엇을 의미하는가’를 분명히 하는 과정이다."
+      },
+      {
+        id: 32,
+        lectureId: 7,
+        type: "concept",
+        question: "체계적 오류(systematic error)에 대한 설명으로 옳은 것은?",
+        options: [
+          "우연한 요인으로 인한 예측 불가능한 흔들림이다.",
+          "한 방향으로 치우친 왜곡으로 타당도를 해친다.",
+          "표본 크기에 따라 자동으로 사라지는 오류이다.",
+          "연구자의 인지적 편향과는 관계가 없다."
+        ],
+        answer: 1,
+        explanation: "체계적 오류는 일정한 방향으로 치우치는 오류로 타당도를 저해한다."
+      },
+      {
+        id: 33,
+        lectureId: 7,
+        type: "concept",
+        question: "다음 중 신뢰도와 타당도의 관계를 가장 잘 설명한 것은?",
+        options: [
+          "신뢰도가 높으면 항상 타당도도 높다.",
+          "타당도가 높으면 항상 신뢰도도 높다.",
+          "신뢰도는 타당도의 필요조건이지만 충분조건은 아니다.",
+          "둘은 서로 완전히 무관한 개념이다."
+        ],
+        answer: 2,
+        explanation: "일관성(신뢰도)이 없으면 정확성(타당도)이 있을 수 없다."
+      },
+      {
+        id: 34,
+        lectureId: 7,
+        type: "basic",
+        question: "다음 과녁 그림에 대한 설명 중 옳은 것은?\n(1) 한 곳에 모여 있지만 중심에서 멀리 떨어져 있음",
+        options: [
+          "신뢰도 높고 타당도도 높다.",
+          "신뢰도는 높지만 타당도는 낮다.",
+          "신뢰도는 낮지만 타당도는 높다.",
+          "신뢰도와 타당도 모두 낮다."
+        ],
+        answer: 1,
+        explanation: "한 곳에 모여 있으면 일관성은 높지만, 중심에서 멀면 정확성은 낮다."
+      },
+      {
+        id: 35,
+        lectureId: 7,
+        type: "concept",
+        question: "크론바흐 알파(Cronbach's α)에 대한 설명으로 옳은 것은?",
+        options: [
+          "타당도 지수이며 0.3 이상이면 좋다고 본다.",
+          "타당도 지수이며 0.9 이상이면 항상 좋다고 본다.",
+          "내적 일관성 신뢰도 지수이며 보통 0.7 이상이면 수용 가능하다고 본다.",
+          "표본 크기를 나타내는 지수이다."
+        ],
+        answer: 2,
+        explanation: "크론바흐 알파는 문항들 간 일관성을 나타내는 신뢰도 계수이다."
+      },
+
+      // 8강 (36~40)
+      {
+        id: 36,
+        lectureId: 8,
+        type: "basic",
+        question: "다음 중 측정 수준이 바르게 연결된 것은?",
+        options: [
+          "성별(남/여) – 서열 수준",
+          "학년(1학년/2학년/3학년) – 명목 수준",
+          "온도(℃) – 등간 수준",
+          "체중(kg) – 등간 수준"
+        ],
+        answer: 2,
+        explanation: "섭씨 온도는 0이 절대적 ‘없음’을 의미하지 않으므로 등간 수준이다."
+      },
+      {
+        id: 37,
+        lectureId: 8,
+        type: "concept",
+        question: "다음 중 비율 수준 변수에 해당하는 것은?",
+        options: [
+          "자존감 점수(1~5점 리커트)",
+          "우울 점수(T점수)",
+          "학번",
+          "월 소득(만원)"
+        ],
+        answer: 3,
+        explanation: "소득은 0이 ‘전혀 없음’을 의미하고, 배수 비교가 가능하므로 비율 수준이다."
+      },
+      {
+        id: 38,
+        lectureId: 8,
+        type: "concept",
+        question: "리커트(Likert) 척도의 특징으로 옳은 것은?",
+        options: [
+          "태도를 명목 수준으로만 측정한다.",
+          "동의 정도를 서열 수준으로 측정하는 대표적인 태도 척도이다.",
+          "절대 0점을 가진 비율 척도이다.",
+          "서술형 응답만을 사용한다."
+        ],
+        answer: 1,
+        explanation: "“전혀 그렇지 않다~매우 그렇다”와 같은 동의 정도를 서열화하여 측정한다."
+      },
+      {
+        id: 39,
+        lectureId: 8,
+        type: "basic",
+        question: "명목 수준 척도가 가져야 할 조건으로 옳지 않은 것은?",
+        options: [
+          "범주가 상호배타적이어야 한다.",
+          "범주가 포괄적이어야 한다.",
+          "범주 간 순서를 전제로 해야 한다.",
+          "분류 자체에 의미가 있어야 한다."
+        ],
+        answer: 2,
+        explanation: "명목 수준은 ‘순서’가 아니라 ‘구분’에 초점을 둔다."
+      },
+      {
+        id: 40,
+        lectureId: 8,
+        type: "concept",
+        question: "예비조사(pilot study)의 주된 목적은?",
+        options: [
+          "본조사와는 다른 이론을 검증하기 위해서이다.",
+          "표본 수를 늘리기 위해서이다.",
+          "문항 이해도·분포·민감도 등을 점검해 척도를 다듬기 위해서이다.",
+          "연구비를 소진하기 위해서이다."
+        ],
+        answer: 2,
+        explanation: "예비조사는 본조사 전에 문항과 절차를 점검·수정하기 위한 시험 조사이다."
+      },
+
+      // 9강 (41~45)
+      {
+        id: 41,
+        lectureId: 9,
+        type: "basic",
+        question: "모집단(population)에 대한 설명으로 옳은 것은?",
+        options: [
+          "실제 조사에 참여한 사람들의 집합이다.",
+          "조사를 통해 관심을 갖는 모든 단위의 집합이다.",
+          "표집된 사례들의 부분 집합이다.",
+          "항상 수가 매우 적어야 한다."
+        ],
+        answer: 1,
+        explanation: "모집단은 이론적으로 관심을 갖는 전체 집합을 의미한다."
+      },
+      {
+        id: 42,
+        lectureId: 9,
+        type: "concept",
+        question: "표집틀(sampling frame)에 대한 설명으로 옳은 것은?",
+        options: [
+          "표집단위를 실제로 나열한 목록이다.",
+          "통계 분석 결과를 정리한 표이다.",
+          "연구자의 이론적 모형이다.",
+          "표본 추출 후 작성하는 설문지이다."
+        ],
+        answer: 0,
+        explanation: "표집틀은 표본을 뽑기 위한 실제 목록(명부)이다."
+      },
+      {
+        id: 43,
+        lectureId: 9,
+        type: "concept",
+        question: "다음 중 확률표본에 해당하는 것은?",
+        options: [
+          "편의표본(convenience sampling)",
+          "유의표본(purposive sampling)",
+          "눈덩이표본(snowball sampling)",
+          "단순무작위표본(simple random sampling)"
+        ],
+        answer: 3,
+        explanation: "단순무작위표본은 각 단위가 동일한 확률로 선택될 수 있는 확률표본이다."
+      },
+      {
+        id: 44,
+        lectureId: 9,
+        type: "basic",
+        question: "층화표본(stratified sampling)의 특징으로 옳은 것은?",
+        options: [
+          "집락 간 동질, 집락 내 이질을 전제로 한다.",
+          "층 내 동질, 층 간 이질을 전제로 한다.",
+          "층 내 이질, 층 간 동질을 전제로 한다.",
+          "층 간, 층 내 모두 완전 동질을 전제로 한다."
+        ],
+        answer: 1,
+        explanation: "층화표본은 각 층 안은 비슷하고, 층들끼리는 서로 다른 특성을 갖도록 나눈다."
+      },
+      {
+        id: 45,
+        lectureId: 9,
+        type: "concept",
+        question: "다음 중 눈덩이 표집이 특히 유용한 경우는?",
+        options: [
+          "전국 대학생의 평균 키 조사",
+          "노숙인, 성소수자 등 접근이 어려운 집단 조사",
+          "전국 초등학생 수학 성취도 조사",
+          "전국 공무원의 연금 만족도 조사"
+        ],
+        answer: 1,
+        explanation: "접근이 어려운 집단은 기존 참여자를 통해 다른 참여자를 소개받는 눈덩이 표집이 자주 사용된다."
+      },
+
+      // 10강 (46~50)
+      {
+        id: 46,
+        lectureId: 10,
+        type: "basic",
+        question: "다음 중 1차 자료에 해당하는 것은?",
+        options: [
+          "연구자가 직접 실시한 설문조사 결과",
+          "통계청에서 제공하는 인구총조사 자료",
+          "행정기관의 기존 행정통계",
+          "기존 논문의 부록 자료"
+        ],
+        answer: 0,
+        explanation: "연구자가 직접 수집한 자료는 1차 자료이다."
+      },
+      {
+        id: 47,
+        lectureId: 10,
+        type: "concept",
+        question: "호손 효과(Hawthorne effect)에 대한 설명으로 옳은 것은?",
+        options: [
+          "연구자의 편견 때문에 결과가 왜곡되는 현상",
+          "측정도구의 오류 때문에 점수가 달라지는 현상",
+          "자신이 관찰·조사받고 있음을 의식해 행동이 달라지는 현상",
+          "연구 참여자가 중도에 탈락하는 현상"
+        ],
+        answer: 2,
+        explanation: "조사받는다는 사실만으로도 피조사자의 행동이 변화하는 현상이다."
+      },
+      {
+        id: 48,
+        lectureId: 10,
+        type: "basic",
+        question: "다음 중 면접조사에 비해 설문조사의 장점으로 보기 어려운 것은?",
+        options: [
+          "비용이 상대적으로 적게 든다.",
+          "넓은 지역을 대상으로 조사할 수 있다.",
+          "비교적 높은 익명성을 보장할 수 있다.",
+          "심층적인 맥락과 비언어적 표현을 잘 포착한다."
+        ],
+        answer: 3,
+        explanation: "심층 맥락·비언어적 표현 포착은 면접조사의 장점이다."
+      },
+      {
+        id: 49,
+        lectureId: 10,
+        type: "concept",
+        question: "참여관찰(participant observation)의 특징으로 옳은 것은?",
+        options: [
+          "연구자가 연구 장면에 전혀 개입하지 않는다.",
+          "연구자가 연구 장면 속에 일정 정도 참여하면서 관찰한다.",
+          "연구자가 오로지 질문지만 던진다.",
+          "설문지만 배포하고 수거한다."
+        ],
+        answer: 1,
+        explanation: "참여관찰은 연구자가 현장 속에 들어가 참여하면서 자료를 수집하는 방법이다."
+      },
+      {
+        id: 50,
+        lectureId: 10,
+        type: "concept",
+        question: "전자 설문조사(online survey)의 단점으로 가장 거리가 먼 것은?",
+        options: [
+          "인터넷 접근성에 따른 편향 가능성이 있다.",
+          "응답률이 낮을 수 있다.",
+          "시간과 비용이 많이 든다.",
+          "표본 대표성을 확보하기 어렵기도 하다."
+        ],
+        answer: 2,
+        explanation: "전자 설문은 일반적으로 시간·비용 면에서 효율적이다."
+      },
+
+      // 11강 (51~55)
+      {
+        id: 51,
+        lectureId: 11,
+        type: "basic",
+        question: "코딩(coding)에 대한 설명으로 옳은 것은?",
+        options: [
+          "자료의 오류를 수정하는 과정이다.",
+          "응답 내용을 숫자 값 등으로 변환하는 과정이다.",
+          "표본을 무작위로 추출하는 과정이다.",
+          "연구 결과를 글로 작성하는 과정이다."
+        ],
+        answer: 1,
+        explanation: "코딩은 응답을 분석 가능한 숫자나 기호로 바꾸는 작업이다."
+      },
+      {
+        id: 52,
+        lectureId: 11,
+        type: "concept",
+        question: "기술통계(descriptive statistics)의 주된 목적은?",
+        options: [
+          "모집단에 대한 가설을 검증하는 것",
+          "변수 간 인과관계를 입증하는 것",
+          "자료의 전반적 분포와 특성을 요약·설명하는 것",
+          "새로운 이론을 창출하는 것"
+        ],
+        answer: 2,
+        explanation: "평균, 표준편차, 빈도 등으로 전체 자료의 모습을 요약한다."
+      },
+      {
+        id: 53,
+        lectureId: 11,
+        type: "concept",
+        question: "두 집단 간 평균 차이를 검증하는 데 가장 대표적으로 사용하는 분석은?",
+        options: [
+          "상관분석",
+          "회귀분석",
+          "T검정",
+          "요인분석"
+        ],
+        answer: 2,
+        explanation: "두 집단 평균 비교에는 t-test를 가장 흔히 사용한다."
+      },
+      {
+        id: 54,
+        lectureId: 11,
+        type: "basic",
+        question: "p값이 0.03이라는 결과를 가장 적절하게 해석한 것은?",
+        options: [
+          "연구 가설이 참일 확률이 3%이다.",
+          "우연히 이런 결과가 나올 확률이 3%이다.",
+          "연구가 잘못되었을 확률이 3%이다.",
+          "영가설이 참일 확률이 3%이다."
+        ],
+        answer: 1,
+        explanation: "p값은 ‘우연히 이렇게 나올 확률’을 의미한다."
+      },
+      {
+        id: 55,
+        lectureId: 11,
+        type: "concept",
+        question: "독립표본 t검정과 대응표본 t검정의 차이에 대한 설명으로 옳은 것은?",
+        options: [
+          "둘 다 항상 같은 상황에 사용된다.",
+          "독립표본은 서로 다른 두 집단, 대응표본은 같은 집단의 두 시점을 비교한다.",
+          "독립표본은 같은 집단, 대응표본은 서로 다른 집단을 비교한다.",
+          "둘 다 집단수가 세 개 이상일 때 사용된다."
+        ],
+        answer: 1,
+        explanation: "독립표본은 A집단 vs B집단, 대응표본은 전·후처럼 같은 집단의 반복 측정이다."
+      },
+
+      // 12강 (56~60)
+      {
+        id: 56,
+        lectureId: 12,
+        type: "basic",
+        question: "브래드쇼(Bradshaw)의 규범적 욕구(normative need)에 대한 예로 가장 적절한 것은?",
+        options: [
+          "“나는 더 많은 문화 프로그램이 필요하다고 느낀다.”",
+          "복지부 지침에 따르면 인구 1만 명당 사회복지사가 1명 필요하다.",
+          "복지관 대기자 명단이 200명이다.",
+          "옆 동네에는 무료급식소가 있지만 우리 동네에는 없다."
+        ],
+        answer: 1,
+        explanation: "전문가·제도 기준으로 정해진 필요 수준은 규범적 욕구이다."
+      },
+      {
+        id: 57,
+        lectureId: 12,
+        type: "concept",
+        question: "인식된 욕구(felt need)의 예로 가장 알맞은 것은?",
+        options: [
+          "“이 지역 노인의 30%가 독거노인이다.”",
+          "복지 서비스 대기자 수가 크게 증가했다.",
+          "주민들이 면접에서 생활비 부담이 크다고 호소한다.",
+          "다른 지역보다 우리 지역의 서비스 공급이 적다."
+        ],
+        answer: 2,
+        explanation: "주민 스스로 느끼는 주관적 필요는 인식된 욕구이다."
+      },
+      {
+        id: 58,
+        lectureId: 12,
+        type: "concept",
+        question: "표출된 욕구(expressed need)의 특징은?",
+        options: [
+          "문서화된 기준으로만 파악된다.",
+          "사람들의 실제 행동(서비스 이용, 대기자 명단 등)으로 드러난다.",
+          "연구자의 직관으로 파악된다.",
+          "다른 지역과의 비교를 통해서만 알 수 있다."
+        ],
+        answer: 1,
+        explanation: "표출된 욕구는 상담 신청, 서비스 신청, 대기자 수 등 행동으로 나타난 욕구이다."
+      },
+      {
+        id: 59,
+        lectureId: 12,
+        type: "basic",
+        question: "생태학적 오류(ecological fallacy)에 대한 설명으로 옳은 것은?",
+        options: [
+          "개인의 자료를 집단 수준에 적용하는 오류",
+          "집단 자료를 개인에게 그대로 적용하는 오류",
+          "통계 분석 프로그램을 잘못 사용하는 오류",
+          "연구 윤리를 지키지 않는 오류"
+        ],
+        answer: 1,
+        explanation: "집단 평균이 높다고 해서 모든 개인이 높다고 볼 수 없는데도 그렇게 추론하는 오류이다."
+      },
+      {
+        id: 60,
+        lectureId: 12,
+        type: "concept",
+        question: "NGT(Nominal Group Technique)의 특징으로 옳은 것은?",
+        options: [
+          "전문가 집단이 비밀투표로 정책을 결정한다.",
+          "브레인스토밍 후 아이디어를 투표하여 우선순위를 정한다.",
+          "1:1 심층면접만을 활용하는 기법이다.",
+          "온라인 설문을 반복해서 실시한다."
+        ],
+        answer: 1,
+        explanation: "NGT는 아이디어 제시와 토론 후, 참여자들이 투표를 통해 우선순위를 정하는 기법이다."
+      },
+
+      // 13강 (61~65)
+      {
+        id: 61,
+        lectureId: 13,
+        type: "basic",
+        question: "질적 연구의 특징으로 옳지 않은 것은?",
+        options: [
+          "경험의 의미와 과정을 깊이 이해한다.",
+          "연구자가 주요 자료 수집 도구가 된다.",
+          "대규모 표본과 통계 분석만을 중시한다.",
+          "귀납적·탐색적 접근을 많이 사용한다."
+        ],
+        answer: 2,
+        explanation: "대규모 표본과 통계는 양적 연구의 전형적 특징이다."
+      },
+      {
+        id: 62,
+        lectureId: 13,
+        type: "concept",
+        question: "다음 중 질적 연구의 대표적인 유형이 아닌 것은?",
+        options: [
+          "사례연구(case study)",
+          "근거이론(grounded theory)",
+          "현상학(phenomenology)",
+          "실험실 실험(laboratory experiment)"
+        ],
+        answer: 3,
+        explanation: "실험실 실험은 양적 연구에서 주로 사용하는 방법이다."
+      },
+      {
+        id: 63,
+        lectureId: 13,
+        type: "concept",
+        question: "질적 연구에서 연구자가 ‘연구 도구’가 된다는 말의 의미는?",
+        options: [
+          "연구자가 설문지를 직접 인쇄한다는 의미",
+          "연구자가 현장에서 관찰·면접·해석을 수행하는 핵심 주체라는 의미",
+          "연구자가 통계 프로그램을 직접 코딩한다는 의미",
+          "연구자가 표본을 직접 추출한다는 의미"
+        ],
+        answer: 1,
+        explanation: "질적 연구에서 연구자는 자신의 감수성·해석 능력을 통해 자료를 수집·분석한다."
+      },
+      {
+        id: 64,
+        lectureId: 13,
+        type: "basic",
+        question: "현상학적 질적 연구에서 ‘판단중지(bracketing)’가 의미하는 것은?",
+        options: [
+          "자료 수집 자체를 중단하는 것",
+          "연구자의 선이해·편견을 괄호 속에 넣어 잠시 보류하는 것",
+          "연구 참여자의 참여를 중단시키는 것",
+          "통계 분석을 하지 않는 것"
+        ],
+        answer: 1,
+        explanation: "연구자의 기존 가정을 잠시 괄호 안에 넣고 참여자 경험에 집중하려는 태도이다."
+      },
+      {
+        id: 65,
+        lectureId: 13,
+        type: "concept",
+        question: "질적 연구의 일반화(generalization)에 대한 설명으로 옳은 것은?",
+        options: [
+          "통계적 일반화가 가장 중요한 목표이다.",
+          "소수 사례에 기반하므로 일반화 가능성이 전혀 없다.",
+          "통계적 일반화보다는 이론적·분석적 일반화를 추구한다.",
+          "질적 연구에서는 일반화라는 개념이 사용되지 않는다."
+        ],
+        answer: 2,
+        explanation: "질적 연구는 깊이 있는 사례를 통해 더 넓은 맥락에 적용할 수 있는 통찰을 도출한다."
+      },
+
+      // 14강 (66~70)
+      {
+        id: 66,
+        lectureId: 14,
+        type: "basic",
+        question: "질적 연구에서 ‘다원화(triangulation)’의 목적은?",
+        options: [
+          "연구기간을 단축하기 위해서",
+          "여러 자료·연구자·이론·방법을 활용해 신뢰성을 높이기 위해서",
+          "연구비를 줄이기 위해서",
+          "연구 참여자 수를 줄이기 위해서"
+        ],
+        answer: 1,
+        explanation: "서로 다른 관점을 교차 검증함으로써 결과의 신뢰성을 높인다."
+      },
+      {
+        id: 67,
+        lectureId: 14,
+        type: "concept",
+        question: "다음 중 질적 연구의 엄격성을 높이는 전략이 아닌 것은?",
+        options: [
+          "참여자 재확인(member checking)",
+          "연구 과정에 대한 감사 흔적(audit trail) 남기기",
+          "연구자의 성찰 일지 작성",
+          "연구자가 모든 과정을 비밀로 유지하기"
+        ],
+        answer: 3,
+        explanation: "과정을 숨기는 것이 아니라, 어떻게 했는지 투명하게 드러내는 것이 엄격성을 높인다."
+      },
+      {
+        id: 68,
+        lectureId: 14,
+        type: "concept",
+        question: "연구 참여자 재확인(member checking)에 대한 설명으로 옳은 것은?",
+        options: [
+          "연구자가 쓴 논문을 학회에서만 공개하는 것",
+          "연구자가 해석한 내용을 참여자에게 보여 주고 동의 여부를 확인하는 것",
+          "연구자를 다른 연구자와 교체하는 것",
+          "연구 참여자를 표집틀에서 제거하는 것"
+        ],
+        answer: 1,
+        explanation: "참여자의 경험이 잘 반영되었는지 확인하는 과정이다."
+      },
+      {
+        id: 69,
+        lectureId: 14,
+        type: "basic",
+        question: "질적 연구에서 윤리적 고려가 특히 중요한 이유로 가장 적절한 것은?",
+        options: [
+          "항상 대규모 표본을 사용하기 때문이다.",
+          "대부분 온라인 설문으로만 진행되기 때문이다.",
+          "개인의 깊은 삶과 민감한 경험을 다루는 경우가 많기 때문이다.",
+          "연구 비용이 많이 들기 때문이다."
+        ],
+        answer: 2,
+        explanation: "가족관계, 트라우마 등 민감한 이슈를 다루는 경우가 많아 윤리성이 매우 중요하다."
+      },
+      {
+        id: 70,
+        lectureId: 14,
+        type: "concept",
+        question: "질적 연구에서 ‘연구자 성찰(reflexivity)’이 의미하는 바는?",
+        options: [
+          "연구자가 스스로를 완전히 지워버리는 것",
+          "연구 과정에서 자신의 위치·가정·감정이 분석에 미치는 영향을 성찰하는 것",
+          "연구자의 인상을 전혀 기록하지 않는 것",
+          "연구 참여자에게만 모든 해석을 맡기는 것"
+        ],
+        answer: 1,
+        explanation: "연구자가 자신을 포함한 관계·맥락을 의식하는 것이 질적 연구의 핵심 태도이다."
+      },
+
+      // 15강 (71~75)
+      {
+        id: 71,
+        lectureId: 15,
+        type: "basic",
+        question: "조사계획서(research proposal)의 주된 목적은?",
+        options: [
+          "연구 결과를 대중에게 홍보하기 위해서이다.",
+          "연구비를 회계처리하기 위해서이다.",
+          "연구를 시작하기 전에 타당성과 실행 계획을 설득하기 위해서이다.",
+          "연구자를 평가하기 위해서이다."
+        ],
+        answer: 2,
+        explanation: "계획서는 ‘왜 이 연구를, 어떻게 할 것인가’를 미리 설득하는 문서이다."
+      },
+      {
+        id: 72,
+        lectureId: 15,
+        type: "concept",
+        question: "조사보고서(research report)의 특징으로 옳지 않은 것은?",
+        options: [
+          "연구의 전 과정을 정리한 최종 산출물이다.",
+          "포괄성·정확성·명확성·효율성이 중요하다.",
+          "참고문헌·부록 등 형식은 크게 중요하지 않다.",
+          "정책·실천 현장에서 의사결정 자료로 활용될 수 있다."
+        ],
+        answer: 2,
+        explanation: "형식도 보고서의 신뢰도에 영향을 미친다."
+      },
+      {
+        id: 73,
+        lectureId: 15,
+        type: "basic",
+        question: "다음 중 좋은 조사보고서의 원칙에 해당하지 않는 것은?",
+        options: [
+          "포괄성 – 중요한 내용이 빠짐없이 포함되어야 한다.",
+          "정확성 – 수치와 인용이 정확해야 한다.",
+          "명확성 – 이해하기 쉽게 작성해야 한다.",
+          "과장성 – 결과를 극적으로 부풀려야 한다."
+        ],
+        answer: 3,
+        explanation: "과장은 신뢰성을 떨어뜨린다. 객관성과 정확성이 중요하다."
+      },
+      {
+        id: 74,
+        lectureId: 15,
+        type: "concept",
+        question: "보고서 작성에서 ‘효율성’의 의미로 가장 적절한 것은?",
+        options: [
+          "가능한 한 많은 페이지를 작성하는 것",
+          "복잡한 통계식을 모두 포함하는 것",
+          "핵심 내용을 불필요한 반복 없이 간결하게 전달하는 것",
+          "그래프를 전혀 사용하지 않는 것"
+        ],
+        answer: 2,
+        explanation: "효율성은 읽는 사람이 핵심을 빠르게 파악할 수 있도록 정리하는 것이다."
+      },
+      {
+        id: 75,
+        lectureId: 15,
+        type: "concept",
+        question: "“대추 한 알” 비유가 전하는 메시지로 가장 알맞은 것은?",
+        options: [
+          "연구는 혼자 하는 것이 가장 좋다.",
+          "처음부터 완벽할 필요는 없으니, 포기하지 말고 끝까지 가야 한다.",
+          "연구는 짧게 할수록 좋다.",
+          "통계는 필요 없다."
+        ],
+        answer: 1,
+        explanation: "연구와 보고서 작성도 대추가 붉어지듯 오랜 시간의 정성과 인내가 필요하다는 비유이다."
+      }
+    ];
+
+    // -----------------------------
+    // 3. 상태 변수
+    // -----------------------------
+    let currentLectureFilter = "all";
+    let randomMode = false;
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let answeredCount = 0;
+    let questionAnswered = false;
+
+    // -----------------------------
+    // 4. 유틸 함수
+    // -----------------------------
+    function getLectureById(id) {
+      return lectures.find(l => l.id === id);
+    }
+
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // -----------------------------
+    // 5. UI 업데이트
+    // -----------------------------
+    function initLectureFilterOptions() {
+      const select = document.getElementById("lectureFilter");
+      lectures.forEach(lec => {
+        const opt = document.createElement("option");
+        opt.value = lec.id;
+        opt.textContent = lec.title;
+        select.appendChild(opt);
+      });
+    }
+
+    function applyFilterAndReset() {
+      if (currentLectureFilter === "all") {
+        currentQuestions = [...questions];
+      } else {
+        const id = Number(currentLectureFilter);
+        currentQuestions = questions.filter(q => q.lectureId === id);
+      }
+      if (randomMode) {
+        currentQuestions = shuffleArray(currentQuestions);
+      } else {
+        currentQuestions.sort((a, b) => a.id - b.id);
+      }
+      currentIndex = 0;
+      score = 0;
+      answeredCount = 0;
+      questionAnswered = false;
+      updateScoreAndProgress();
+      renderCurrentQuestion();
+      hideFeedback();
+    }
+
+    function updateScoreAndProgress() {
+      const scoreText = document.getElementById("scoreText");
+      const progressText = document.getElementById("progressText");
+      const progressBar = document.getElementById("progressBar");
+
+      scoreText.textContent = `점수 ${score} / ${answeredCount}`;
+      const total = currentQuestions.length || 0;
+      progressText.textContent = `${answeredCount} / ${total}문항`;
+
+      const percent = total === 0 ? 0 : (answeredCount / total) * 100;
+      progressBar.style.width = `${percent}%`;
+    }
+
+    function updateLectureHeader(lecture) {
+      const currentLectureTitle = document.getElementById("currentLectureTitle");
+      const currentKeywords = document.getElementById("currentKeywords");
+      const theorySnack = document.getElementById("theorySnack");
+
+      if (!lecture) return;
+      currentLectureTitle.textContent = lecture.title;
+      currentKeywords.textContent = lecture.keywords.join(" · ");
+      theorySnack.classList.add("hidden");
+      theorySnack.textContent = "";
+    }
+
+    function updateSidebar(lecture) {
+      if (!lecture) return;
+      document.getElementById("sidebarLectureTitle").textContent = lecture.title;
+      document.getElementById("sidebarOneLiner").textContent = lecture.oneLiner;
+
+      const kwContainer = document.getElementById("sidebarKeywords");
+      kwContainer.innerHTML = "";
+      lecture.keywords.forEach(k => {
+        const span = document.createElement("span");
+        span.className = "inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-[11px] text-slate-700 border border-slate-200";
+        span.textContent = k;
+        kwContainer.appendChild(span);
+      });
+
+      const bulletsUl = document.getElementById("sidebarBullets");
+      bulletsUl.innerHTML = "";
+      lecture.bullets.forEach(b => {
+        const li = document.createElement("li");
+        li.textContent = b;
+        bulletsUl.appendChild(li);
+      });
+
+      const tipsUl = document.getElementById("sidebarExamTips");
+      tipsUl.innerHTML = "";
+      lecture.examTips.forEach(t => {
+        const li = document.createElement("li");
+        li.textContent = t;
+        tipsUl.appendChild(li);
+      });
+    }
+
+    function hideFeedback() {
+      const feedbackBox = document.getElementById("feedbackBox");
+      feedbackBox.classList.add("hidden");
+    }
+
+    function renderCurrentQuestion() {
+      if (currentQuestions.length === 0) {
+        document.getElementById("questionTitle").textContent = "문항 없음";
+        document.getElementById("questionText").textContent = "선택된 강의에 해당하는 문항이 없습니다.";
+        document.getElementById("optionsContainer").innerHTML = "";
+        return;
+      }
+
+      const q = currentQuestions[currentIndex];
+      const lecture = getLectureById(q.lectureId);
+
+      const questionTitle = document.getElementById("questionTitle");
+      const questionText = document.getElementById("questionText");
+      const optionsContainer = document.getElementById("optionsContainer");
+      const questionBadge = document.getElementById("questionBadge");
+
+      questionTitle.textContent = `Q${currentIndex + 1}.`;
+      questionText.textContent = q.question;
+
+      if (q.type === "basic") {
+        questionBadge.textContent = "기본 개념 확인";
+      } else if (q.type === "concept") {
+        questionBadge.textContent = "핵심 개념 응용";
+      } else {
+        questionBadge.textContent = "연습 문제";
+      }
+
+      optionsContainer.innerHTML = "";
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className =
+          "quiz-option w-full text-left rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm hover:bg-slate-50";
+        btn.innerHTML = `<span class="font-semibold mr-1">(${String.fromCharCode(
+          65 + idx
+        )})</span>${opt}`;
+        btn.addEventListener("click", () => handleOptionClick(idx));
+        optionsContainer.appendChild(btn);
+      });
+
+      updateLectureHeader(lecture);
+      updateSidebar(lecture);
+    }
+
+    function handleOptionClick(selectedIndex) {
+      if (questionAnswered) return;
+      questionAnswered = true;
+      answeredCount += 1;
+
+      const q = currentQuestions[currentIndex];
+      const optionsContainer = document.getElementById("optionsContainer");
+      const feedbackBox = document.getElementById("feedbackBox");
+      const feedbackStatus = document.getElementById("feedbackStatus");
+      const feedbackExplanation = document.getElementById("feedbackExplanation");
+
+      const optionButtons = Array.from(optionsContainer.children);
+      optionButtons.forEach((btn, idx) => {
+        btn.classList.add("disabled");
+        if (idx === q.answer) {
+          btn.classList.add("correct");
+        }
+        if (idx === selectedIndex && idx !== q.answer) {
+          btn.classList.add("incorrect");
+        }
+      });
+
+      if (selectedIndex === q.answer) {
+        score += 1;
+        feedbackStatus.textContent = "✅ 정답입니다! 잘 이해하고 있어요.";
+        feedbackStatus.className =
+          "text-xs sm:text-sm font-semibold mb-1 text-emerald-700";
+      } else {
+        const correctText = q.options[q.answer];
+        feedbackStatus.textContent = "❌ 아쉽습니다. 다시 개념을 정리해 보세요.";
+        feedbackStatus.className =
+          "text-xs sm:text-sm font-semibold mb-1 text-rose-700";
+        feedbackExplanation.innerHTML =
+          `<p class="mb-1"><span class="font-semibold">정답:</span> (${String.fromCharCode(
+            65 + q.answer
+          )}) ${correctText}</p>`;
+      }
+
+      // 해설 텍스트
+      const expP = document.createElement("p");
+      expP.textContent = q.explanation;
+      feedbackExplanation.appendChild(expP);
+
+      feedbackBox.classList.remove("hidden");
+      updateScoreAndProgress();
+    }
+
+    function goToNextQuestion() {
+      if (currentQuestions.length === 0) return;
+      currentIndex += 1;
+      if (currentIndex >= currentQuestions.length) {
+        alert("마지막 문제입니다. 처음 문제로 돌아갑니다.");
+        if (randomMode) {
+          currentQuestions = shuffleArray(currentQuestions);
+        }
+        currentIndex = 0;
+      }
+      questionAnswered = false;
+      hideFeedback();
+      renderCurrentQuestion();
+    }
+
+    function toggleRandomMode() {
+      randomMode = !randomMode;
+      const indicator = document.getElementById("randomIndicator");
+      const text = document.getElementById("randomText");
+      if (randomMode) {
+        indicator.classList.remove("bg-slate-300");
+        indicator.classList.add("bg-emerald-500");
+        text.textContent = "랜덤 출제 켜짐";
+      } else {
+        indicator.classList.remove("bg-emerald-500");
+        indicator.classList.add("bg-slate-300");
+        text.textContent = "랜덤 출제 꺼짐";
+      }
+      applyFilterAndReset();
+    }
+
+    function showRandomTheorySnack() {
+      const q = currentQuestions[currentIndex];
+      const lecture = getLectureById(q.lectureId);
+      const box = document.getElementById("theorySnack");
+      if (!lecture || !lecture.theorySnacks || lecture.theorySnacks.length === 0) {
+        box.textContent = "등록된 요약이 없습니다.";
+        box.classList.remove("hidden");
+        return;
+      }
+      const idx = Math.floor(Math.random() * lecture.theorySnacks.length);
+      box.textContent = lecture.theorySnacks[idx];
+      box.classList.remove("hidden");
+    }
+
+    function toggleSidebarMode() {
+      const btn = document.getElementById("toggleSidebarBtn");
+      const sidebarContent = document.getElementById("sidebarContent");
+      const isCollapsed = sidebarContent.classList.contains("hidden");
+
+      if (isCollapsed) {
+        sidebarContent.classList.remove("hidden");
+        btn.textContent = "요약만 보기";
+      } else {
+        // 한 줄 정리만 남기고 나머지는 숨기는 효과
+        sidebarContent.classList.remove("hidden");
+        const bullets = document.getElementById("sidebarBullets");
+        const tips = document.getElementById("sidebarExamTips");
+        const kw = document.getElementById("sidebarKeywords");
+        if (bullets.style.display === "none") {
+          bullets.style.display = "";
+          tips.style.display = "";
+          kw.style.display = "";
+          btn.textContent = "요약만 보기";
+        } else {
+          bullets.style.display = "none";
+          tips.style.display = "none";
+          kw.style.display = "none";
+          btn.textContent = "전체 보기";
+        }
+      }
+    }
+
+    function scrollToSidebar() {
+      const aside = document.querySelector("aside");
+      if (aside) {
+        aside.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    // -----------------------------
+    // 6. 이벤트 바인딩
+    // -----------------------------
+    document.addEventListener("DOMContentLoaded", () => {
+      initLectureFilterOptions();
+      const lectureSelect = document.getElementById("lectureFilter");
+      lectureSelect.addEventListener("change", (e) => {
+        currentLectureFilter = e.target.value;
+        applyFilterAndReset();
+      });
+
+      document
+        .getElementById("toggleRandomBtn")
+        .addEventListener("click", toggleRandomMode);
+
+      document
+        .getElementById("nextQuestionBtn")
+        .addEventListener("click", goToNextQuestion);
+
+      document
+        .getElementById("showTheorySnackBtn")
+        .addEventListener("click", showRandomTheorySnack);
+
+      document
+        .getElementById("toggleSidebarBtn")
+        .addEventListener("click", toggleSidebarMode);
+
+      document
+        .getElementById("showLectureDetailBtn")
+        .addEventListener("click", scrollToSidebar);
+
+      // 초기 상태
+      applyFilterAndReset();
+    });
+  </script>
+</body>
+</html>
